@@ -140,7 +140,10 @@ const initializeExisting = () => {
 }
 
 const onOutsidePointer = (e) => {
-    if (root.value && !root.value.contains(e.target)) {
+    // composedPath() is fixed when the event starts: picking an option
+    // re-renders the list and detaches the clicked element before this runs,
+    // so root.contains(e.target) would wrongly read as an outside click
+    if (root.value && !e.composedPath().includes(root.value)) {
         open.value = false
     }
 }
@@ -179,6 +182,7 @@ onBeforeUnmount(() => {
             @input="onInput"
             @keydown="onKeydown"
             @focus="open = true; emit('clearValidationErrors')"
+            @click="open = true"
         >
         <div v-if="open && !disabled" :class="t.suggest.dropdown">
             <div v-if="loading" :class="t.suggest.empty">Searching...</div>

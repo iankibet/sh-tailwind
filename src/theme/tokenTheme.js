@@ -32,6 +32,8 @@ export const tokenTheme = {
     },
     inputs: {
         select: 'block w-full appearance-none rounded-md border border-line-strong bg-surface px-3 py-2 pr-8 text-sm text-fg shadow-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50',
+        selectWrapper: 'relative',
+        selectIcon: 'pointer-events-none absolute inset-y-0 right-2.5 my-auto size-4 text-fg-subtle',
         passwordWrapper: 'relative',
         passwordToggle: 'absolute inset-y-0 right-2 flex items-center text-fg-subtle hover:text-fg',
         pin: {

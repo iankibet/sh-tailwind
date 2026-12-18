@@ -1,5 +1,5 @@
 <script setup>
-import { computed, getCurrentInstance, onMounted, ref, resolveComponent, watch } from 'vue'
+import { computed, getCurrentInstance, onMounted, ref, resolveComponent, useAttrs, watch } from 'vue'
 import { shApis, useUserStore } from '@iankibetsh/sh-core'
 import { useTheme } from '../../theme/useTheme.js'
 import { startCase } from '../../utils/strings.js'
@@ -44,6 +44,15 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'change'])
 
 defineOptions({ inheritAttrs: false })
+
+// class/style style the tabs themselves; every other attr is passed to the
+// rendered tab component (router view or tab.component)
+const attrs = useAttrs()
+const rootAttrs = computed(() => ({ class: attrs.class, style: attrs.style }))
+const panelAttrs = computed(() => {
+    const { class: _class, style: _style, ...rest } = attrs
+    return rest
+})
 
 const base = useTheme('tabs', computed(() => props.classes))
 const t = computed(() => {
@@ -183,10 +192,10 @@ defineExpose({ active: activeKey, select })
 </script>
 
 <template>
-    <div v-if="hidden" :class="t.empty">{{ forbiddenMessage }}</div>
-    <div v-else-if="!tabList.length" :class="t.empty">{{ emptyMessage }}</div>
+    <div v-if="hidden" v-bind="rootAttrs" :class="t.empty">{{ forbiddenMessage }}</div>
+    <div v-else-if="!tabList.length" v-bind="rootAttrs" :class="t.empty">{{ emptyMessage }}</div>
 
-    <div v-else>
+    <div v-else v-bind="rootAttrs">
         <div :class="t.nav" role="tablist">
             <template v-for="(tab, index) in tabList" :key="tab.key">
                 <!-- router mode: real links so tabs are deep-linkable & SEO friendly -->
@@ -228,14 +237,14 @@ defineExpose({ active: activeKey, select })
 
         <!-- router mode: nested route renders the panel -->
         <div v-if="routerMode" :class="t.panel" role="tabpanel">
-            <component :is="RouterView" v-bind="$attrs" :data="data" />
+            <component :is="RouterView" v-bind="panelAttrs" :data="data" />
         </div>
 
         <!-- inline mode: component / slot content, kept alive via v-show -->
         <div v-else :class="t.panel" role="tabpanel" tabindex="0">
             <template v-for="tab in tabList" :key="tab.key">
                 <div v-if="isMounted(tab)" v-show="tab.key === activeKey">
-                    <component :is="tab.component" v-if="tab.component" v-bind="$attrs" :data="data" />
+                    <component :is="tab.component" v-if="tab.component" v-bind="panelAttrs" :data="data" />
                     <slot v-else :name="`tab-${tab.key}`" :tab="tab" :active="tab.key === activeKey">
                         <slot :tab="tab" :active="tab.key === activeKey" />
                     </slot>

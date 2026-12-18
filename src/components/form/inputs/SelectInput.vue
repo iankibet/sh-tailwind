@@ -2,6 +2,10 @@
 import { computed, onMounted, ref } from 'vue'
 import { shApis } from '@iankibetsh/sh-core'
 import { normalizeOptions } from '../../../utils/normalizeOptions.js'
+import { useTheme } from '../../../theme/useTheme.js'
+
+// class/attrs belong on the <select>; the root is a wrapper for the caret
+defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
     modelValue: [String, Number],
@@ -15,6 +19,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue', 'clearValidationErrors'])
 
+const t = useTheme('inputs')
 const remoteOptions = ref([])
 const loading = ref(false)
 
@@ -39,12 +44,19 @@ onMounted(() => {
 </script>
 
 <template>
-    <select
-        v-model="model"
-        :disabled="disabled || loading"
-        @focus="emit('clearValidationErrors')"
-    >
-        <option :value="null" disabled>{{ loading ? 'Loading...' : (placeholder || 'Select...') }}</option>
-        <option v-for="option in items" :key="option.id" :value="option.id">{{ option.label }}</option>
-    </select>
+    <div :class="t.selectWrapper">
+        <select
+            v-bind="$attrs"
+            v-model="model"
+            :disabled="disabled || loading"
+            @focus="emit('clearValidationErrors')"
+        >
+            <option :value="null" disabled>{{ loading ? 'Loading...' : (placeholder || 'Select...') }}</option>
+            <option v-for="option in items" :key="option.id" :value="option.id">{{ option.label }}</option>
+        </select>
+        <!-- the select theme sets appearance-none, so the caret is drawn here -->
+        <svg :class="t.selectIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 8 4 4 4-4" />
+        </svg>
+    </div>
 </template>

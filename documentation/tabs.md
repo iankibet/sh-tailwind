@@ -44,7 +44,7 @@ Give each tab a `component` and `ShTabs` swaps it in place (the old `ShDynamicTa
 />
 ```
 
-Extra attributes and `:data` are bound onto the rendered component, so `<ProfileTab :user="user" />` works by spreading attrs.
+Extra attributes and `:data` are bound onto the rendered component, so `<ProfileTab :user="user" />` works by spreading attrs. `class` and `style` are the exception: they go on the tabs' own wrapper, so `<ShTabs class="mt-8">` spaces the tabs.
 
 ## Router mode
 

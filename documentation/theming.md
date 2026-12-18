@@ -5,7 +5,7 @@
 Pick a base, then override:
 
 0. **Plugin `preset`** — replaces the light-only `defaultTheme`. Use [`tokenTheme`](#tokens-brand-colour-and-dark-mode) for one-variable brand colours and dark mode.
-1. **Plugin `theme`** — deep-merged over the preset (or `defaultTheme`). Sections: `form` (incl. `steps`), `inputs` (`select`, `pin`, `phone`, `suggest`, password toggle), `dialog`, `drawer`, `table` (incl. `pagination`), `tabs` (incl. `pills` / `boxed` variants), `buttons`. Import `defaultTheme` to see every key.
+1. **Plugin `theme`** — deep-merged over the preset (or `defaultTheme`). Sections: `form` (incl. `steps`), `inputs` (`select` + `selectWrapper`/`selectIcon` caret, `pin`, `phone`, `suggest`, password toggle), `dialog`, `drawer`, `table` (incl. `pagination`), `tabs` (incl. `pills` / `boxed` variants), `buttons`. Import `defaultTheme` to see every key.
 2. **Per-component `classes` prop** — overrides one section for that instance.
 3. **Per-field `class`** — appended to that input.
 
